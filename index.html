@@ -725,6 +725,48 @@ footer{background:#050f1f;color:#aebfd2;padding:56px 0 calc(120px + max(env(safe
   </div>
 </section>
 
+
+<section id="lista-interesse" style="background:#081426;color:#f7f5ef;padding:72px 20px">
+ <div style="max-width:760px;margin:0 auto">
+  <p style="color:#e3c565;letter-spacing:.18em;font-weight:800;font-size:13px">LISTA DE INTERESSE</p>
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(38px,7vw,58px);line-height:1.05;margin:12px 0">Quero receber a cotação de Bariloche</h2>
+  <p style="color:#c7d2df;font-size:18px;line-height:1.6">Preencha só o necessário. Ao enviar, abrimos o WhatsApp com sua mensagem pronta. Nenhum dado fica salvo nesta página.</p>
+  <form id="leadForm" style="display:grid;gap:16px;margin-top:28px">
+   <label>Nome<input required name="nome" autocomplete="name" style="width:100%;margin-top:8px;padding:16px;border-radius:14px;border:1px solid #38506e;background:#0d1d33;color:white;font-size:17px"></label>
+   <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="voce@email.com" style="width:100%;margin-top:8px;padding:16px;border-radius:14px;border:1px solid #38506e;background:#0d1d33;color:white;font-size:17px"></label>
+   <label>WhatsApp<input name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" style="width:100%;margin-top:8px;padding:16px;border-radius:14px;border:1px solid #38506e;background:#0d1d33;color:white;font-size:17px"></label>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <label>Passageiros<select name="passageiros" style="width:100%;margin-top:8px;padding:16px;border-radius:14px;border:1px solid #38506e;background:#0d1d33;color:white;font-size:17px"><option>1</option><option>2</option><option>3</option><option>4 ou mais</option></select></label>
+    <label>Ocupação<select name="ocupacao" style="width:100%;margin-top:8px;padding:16px;border-radius:14px;border:1px solid #38506e;background:#0d1d33;color:white;font-size:17px"><option>Duplo</option><option>Triplo</option><option>Quádruplo</option><option>Ainda não sei</option></select></label>
+   </div>
+   <label style="display:flex;gap:12px;align-items:flex-start;line-height:1.5;color:#dbe4ef"><input required type="checkbox" name="consentimento" style="width:22px;height:22px;margin-top:2px"> <span>Li a <a href="https://www.magictrips.com.br/politica-de-privacidade" target="_blank" rel="noopener" style="color:#e3c565;text-decoration:underline">Política de Privacidade</a> e autorizo a Magic Trips Operadora de Turismo, CNPJ 31.585.396/0001-00, a usar meu nome e WhatsApp para responder sobre esta viagem e enviar a cotação solicitada.</span></label>
+   <label style="display:flex;gap:12px;align-items:flex-start;line-height:1.5;color:#dbe4ef"><input type="checkbox" name="marketing" style="width:22px;height:22px;margin-top:2px"> <span>Também quero receber novidades e outras viagens da SAIKO SKI e da Magic Trips. Posso cancelar quando quiser.</span></label>
+   <input type="hidden" name="destino" value="Bariloche, Cerro Catedral, 22 a 29 de agosto de 2027"><label>Mensagem<textarea name="mensagem" rows="3" placeholder="Quer aula, passe extra, aéreo da sua cidade?" style="width:100%;margin-top:8px;padding:16px;border-radius:14px;border:1px solid #38506e;background:#0d1d33;color:white;font-size:17px"></textarea></label><label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input name="website" tabindex="-1" autocomplete="off"></label><p id="leadStatus" role="status" style="min-height:28px;line-height:1.5"></p><a id="leadWhats" href="https://wa.me/5512996860101?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20o%20grupo%20SAIKO%20SKI%20Bariloche%2C%20de%2022%20a%2029%20de%20agosto%20de%202027." target="_blank" rel="noopener" style="display:none;text-align:center;padding:16px;border:1px solid #c9a227;border-radius:999px;color:#e3c565;font-weight:800">Falar no WhatsApp</a><button type="submit" style="padding:18px;border:0;border-radius:999px;background:#c9a227;color:#081426;font-weight:900;font-size:18px;cursor:pointer">Enviar e falar no WhatsApp</button>
+   <p style="font-size:14px;color:#9fb0c3;line-height:1.6">Controlador: Magic Trips Operadora de Turismo, CNPJ 31.585.396/0001-00. Usamos seus dados para atendimento e orçamento desta viagem, compartilhando somente com fornecedores necessários quando houver contratação. Pedidos de orçamento podem ser guardados por até 2 anos, conforme a Política de Privacidade. Você pode pedir acesso, correção ou exclusão pelos canais da política.</p>
+  </form>
+ </div>
+</section>
+<script>
+(function(){
+ var form=document.getElementById('leadForm'); if(!form) return;
+ var externalId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'lead-'+Date.now()+'-'+Math.random().toString(16).slice(2);
+ var consentText='Li a Política de Privacidade e autorizo a Magic Trips Operadora de Turismo, CNPJ 31.585.396/0001-00, a usar meu nome e WhatsApp para responder sobre esta viagem e enviar a cotação solicitada.';
+ form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  var f=new FormData(form), status=document.getElementById('leadStatus'), whats=document.getElementById('leadWhats');
+  var telefone=(f.get('whatsapp')||'').toString().trim(), email=(f.get('email')||'').toString().trim();
+  if(!telefone&&!email){status.textContent='Informe WhatsApp ou e-mail para a gente responder.';whats.style.display='block';return;}
+  status.textContent='Enviando...'; whats.style.display='none';
+  var payload={nome:f.get('nome'),telefone:telefone||null,email:email||null,destino:f.get('destino'),mensagem:[f.get('mensagem'),'Passageiros: '+f.get('passageiros'),'Ocupação: '+f.get('ocupacao'),f.get('marketing')?'Novidades: sim':'Novidades: não'].filter(Boolean).join('\n'),origem:'Landing Page',fonte:'landing_page',external_id:externalId,consentimento:!!f.get('consentimento'),consentimento_texto:consentText,website:f.get('website')||''};
+  try{
+   var r=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+   if(r.status===200||r.status===201){status.textContent='Enviado. Recebemos seu pedido e vamos responder pelo contato informado.';form.querySelector('button[type=submit]').disabled=true;}
+   else{status.textContent='Não conseguimos enviar agora. Chame no WhatsApp que a gente atende por lá.';whats.style.display='block';}
+  }catch(err){status.textContent='Não conseguimos enviar agora. Chame no WhatsApp que a gente atende por lá.';whats.style.display='block';}
+ });
+})();
+</script>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -734,7 +776,7 @@ footer{background:#050f1f;color:#aebfd2;padding:56px 0 calc(120px + max(env(safe
       </div>
     </div>
     <div class="foot-legal">
-      Grupo SAIKO SKI Bariloche · 22 a 29 de agosto de 2027 · 7 noites. Valores previstos por pessoa (duplo R$ 6.350 · triplo R$ 6.150 · quádruplo R$ 6.050), sujeitos a confirmação, disponibilidade e variação cambial no momento da contratação. Add-ons com preços previstos, a serem contratados e confirmados mais próximo da data da viagem. Passeios sujeitos às condições climáticas; em caso de vento forte, Cerro Otto e Circuito Chico podem trocar de dia entre quinta e sábado. Imagens ilustrativas dos destinos e hospedagens. Contato: WhatsApp (12) 99686-0101 · Instagram <a href="https://www.instagram.com/saiko.ski/" target="_blank" rel="noopener">@saiko.ski</a>.
+      Grupo SAIKO SKI Bariloche · 22 a 29 de agosto de 2027 · 7 noites. Valores previstos por pessoa (duplo R$ 6.350 · triplo R$ 6.150 · quádruplo R$ 6.050), sujeitos a confirmação, disponibilidade e variação cambial no momento da contratação. Add-ons com preços previstos, a serem contratados e confirmados mais próximo da data da viagem. Passeios sujeitos às condições climáticas; em caso de vento forte, Cerro Otto e Circuito Chico podem trocar de dia entre quinta e sábado. Imagens ilustrativas dos destinos e hospedagens. <a href="https://www.magictrips.com.br/politica-de-privacidade" target="_blank" rel="noopener" style="color:#e3c565">Política de Privacidade</a> · Contato: WhatsApp (12) 99686-0101 · Instagram <a href="https://www.instagram.com/saiko.ski/" target="_blank" rel="noopener">@saiko.ski</a>.
     </div>
   </div>
 </footer>
